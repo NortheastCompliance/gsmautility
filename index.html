@@ -1,0 +1,686 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GSM Utility — Massachusetts Water & Sewer Certificates</title>
+  <style>
+    :root {
+      --blue-dark:    #0C3B6E;
+      --blue-mid:     #185FA5;
+      --blue-light:   #E6F1FB;
+      --gray-dark:    #2C2C2A;
+      --gray-mid:     #5F5E5A;
+      --gray-light:   #F1EFE8;
+      --gray-border:  #D3D1C7;
+      --white:        #FFFFFF;
+      --water:        #185FA5;
+      --sewer:        #3B6D11;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: var(--gray-light);
+      color: var(--gray-dark);
+      min-height: 100vh;
+    }
+
+    /* ── Header ── */
+    header {
+      background: var(--blue-dark);
+      color: var(--white);
+      padding: 0 2rem;
+    }
+
+    .header-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 72px;
+      gap: 1rem;
+    }
+
+    .logo-lockup {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .logo-mark {
+      width: 42px;
+      height: 42px;
+      border-radius: 8px;
+      background: var(--blue-mid);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+      color: var(--white);
+      flex-shrink: 0;
+    }
+
+    .logo-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.2;
+    }
+
+    .logo-text strong {
+      font-size: 15px;
+      font-weight: 600;
+      letter-spacing: 0.3px;
+    }
+
+    .logo-text span {
+      font-size: 11px;
+      opacity: 0.7;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+    }
+
+    .header-badge {
+      font-size: 11px;
+      background: rgba(255,255,255,0.12);
+      border: 1px solid rgba(255,255,255,0.2);
+      border-radius: 20px;
+      padding: 4px 12px;
+      letter-spacing: 0.4px;
+      white-space: nowrap;
+    }
+
+    /* ── Hero band ── */
+    .hero {
+      background: var(--blue-mid);
+      color: var(--white);
+      padding: 2.5rem 2rem 2rem;
+    }
+
+    .hero-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .hero h1 {
+      font-size: clamp(22px, 4vw, 32px);
+      font-weight: 600;
+      margin-bottom: 6px;
+      letter-spacing: -0.3px;
+    }
+
+    .hero p {
+      font-size: 15px;
+      opacity: 0.82;
+      max-width: 560px;
+      line-height: 1.6;
+      margin-bottom: 1.5rem;
+    }
+
+    /* ── Search ── */
+    .search-bar {
+      display: flex;
+      gap: 10px;
+      max-width: 480px;
+    }
+
+    .search-bar input {
+      flex: 1;
+      padding: 10px 16px;
+      border: 1.5px solid rgba(255,255,255,0.3);
+      border-radius: 8px;
+      background: rgba(255,255,255,0.12);
+      color: var(--white);
+      font-size: 14px;
+      outline: none;
+      transition: border-color 0.15s;
+    }
+
+    .search-bar input::placeholder { color: rgba(255,255,255,0.55); }
+    .search-bar input:focus { border-color: rgba(255,255,255,0.7); }
+
+    .search-bar select {
+      padding: 10px 14px;
+      border: 1.5px solid rgba(255,255,255,0.3);
+      border-radius: 8px;
+      background: rgba(255,255,255,0.12);
+      color: var(--white);
+      font-size: 14px;
+      outline: none;
+      cursor: pointer;
+      appearance: none;
+      -webkit-appearance: none;
+      padding-right: 30px;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 10px center;
+    }
+
+    .search-bar select option { background: var(--blue-dark); color: var(--white); }
+
+    /* ── Main content ── */
+    main {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 2rem;
+    }
+
+    .stats-row {
+      display: flex;
+      gap: 12px;
+      margin-bottom: 1.75rem;
+      flex-wrap: wrap;
+    }
+
+    .stat-pill {
+      background: var(--white);
+      border: 1px solid var(--gray-border);
+      border-radius: 20px;
+      padding: 5px 14px;
+      font-size: 13px;
+      color: var(--gray-mid);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .stat-pill strong { color: var(--gray-dark); }
+
+    /* ── Section headers ── */
+    .section-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 1rem;
+    }
+
+    .section-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .section-dot.water { background: var(--water); }
+    .section-dot.sewer { background: var(--sewer); }
+
+    .section-header h2 {
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--gray-dark);
+    }
+
+    .section-header .count {
+      font-size: 12px;
+      background: var(--gray-light);
+      border: 1px solid var(--gray-border);
+      border-radius: 12px;
+      padding: 2px 10px;
+      color: var(--gray-mid);
+      margin-left: auto;
+    }
+
+    /* ── Card grid ── */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 14px;
+      margin-bottom: 2.5rem;
+    }
+
+    .doc-card {
+      background: var(--white);
+      border: 1px solid var(--gray-border);
+      border-radius: 10px;
+      padding: 1.1rem 1.25rem;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      transition: box-shadow 0.15s, border-color 0.15s;
+      position: relative;
+    }
+
+    .doc-card:hover {
+      border-color: var(--blue-mid);
+      box-shadow: 0 2px 12px rgba(24,95,165,0.12);
+    }
+
+    .card-top {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .card-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 7px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .card-icon.water { background: var(--blue-light); }
+    .card-icon.sewer { background: #EAF3DE; }
+
+    .card-icon svg { width: 18px; height: 18px; }
+
+    .card-info { flex: 1; min-width: 0; }
+
+    .card-info h3 {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--gray-dark);
+      line-height: 1.35;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .card-info .address {
+      font-size: 12px;
+      color: var(--gray-mid);
+      margin-top: 2px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .card-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      color: var(--gray-mid);
+    }
+
+    .type-badge {
+      font-size: 11px;
+      font-weight: 500;
+      border-radius: 4px;
+      padding: 2px 8px;
+      letter-spacing: 0.3px;
+    }
+
+    .type-badge.water {
+      background: var(--blue-light);
+      color: var(--blue-dark);
+    }
+
+    .type-badge.sewer {
+      background: #EAF3DE;
+      color: #27500A;
+    }
+
+    .card-actions {
+      display: flex;
+      gap: 8px;
+      border-top: 1px solid var(--gray-border);
+      padding-top: 10px;
+    }
+
+    .btn {
+      flex: 1;
+      padding: 7px 10px;
+      border-radius: 7px;
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+      text-align: center;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      transition: background 0.12s;
+      border: 1px solid;
+    }
+
+    .btn-view {
+      background: var(--blue-mid);
+      color: var(--white);
+      border-color: var(--blue-mid);
+    }
+
+    .btn-view:hover { background: var(--blue-dark); border-color: var(--blue-dark); }
+
+    .btn-download {
+      background: var(--white);
+      color: var(--gray-dark);
+      border-color: var(--gray-border);
+    }
+
+    .btn-download:hover { background: var(--gray-light); }
+
+    /* ── Empty / no results ── */
+    .empty-state {
+      text-align: center;
+      padding: 3rem 1rem;
+      color: var(--gray-mid);
+      display: none;
+    }
+
+    .empty-state p { font-size: 14px; margin-top: 8px; }
+
+    /* ── Footer ── */
+    footer {
+      background: var(--blue-dark);
+      color: rgba(255,255,255,0.6);
+      text-align: center;
+      padding: 1.25rem 2rem;
+      font-size: 12px;
+      margin-top: 2rem;
+    }
+
+    footer strong { color: var(--white); }
+
+    /* ── PDF Viewer Modal ── */
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.6);
+      z-index: 100;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+    }
+
+    .modal-overlay.open { display: flex; }
+
+    .modal {
+      background: var(--white);
+      border-radius: 12px;
+      width: 100%;
+      max-width: 900px;
+      height: 90vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1rem 1.25rem;
+      border-bottom: 1px solid var(--gray-border);
+      gap: 1rem;
+    }
+
+    .modal-title {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--gray-dark);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .modal-close {
+      width: 32px;
+      height: 32px;
+      border-radius: 6px;
+      background: var(--gray-light);
+      border: 1px solid var(--gray-border);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      color: var(--gray-mid);
+      flex-shrink: 0;
+    }
+
+    .modal-close:hover { background: var(--gray-border); }
+
+    .modal iframe {
+      flex: 1;
+      border: none;
+      width: 100%;
+    }
+
+    /* ── Responsive ── */
+    @media (max-width: 600px) {
+      .header-badge { display: none; }
+      .search-bar { flex-direction: column; }
+      main { padding: 1.25rem; }
+      .card-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="logo-lockup">
+      <div class="logo-mark">GS</div>
+      <div class="logo-text">
+        <strong>Greystar Massachusetts</strong>
+        <span>Utility Certificate Library</span>
+      </div>
+    </div>
+    <div class="header-badge">Public Document Portal</div>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="hero-inner">
+    <h1>Water &amp; Sewer Certificates</h1>
+    <p>Official utility compliance certificates for Greystar Massachusetts properties. All documents are updated monthly and available for download.</p>
+    <div class="search-bar">
+      <input type="text" id="searchInput" placeholder="Search by property name…" autocomplete="off" />
+      <select id="typeFilter">
+        <option value="all">All types</option>
+        <option value="water">Water</option>
+        <option value="sewer">Sewer</option>
+      </select>
+    </div>
+  </div>
+</div>
+
+<main>
+  <div class="stats-row">
+    <div class="stat-pill"><strong id="totalCount">0</strong> certificates</div>
+    <div class="stat-pill">Updated <strong id="lastUpdated">—</strong></div>
+    <div class="stat-pill">Massachusetts Properties</div>
+  </div>
+
+  <!-- WATER SECTION -->
+  <div class="section-header" id="waterHeader">
+    <div class="section-dot water"></div>
+    <h2>Water Certificates</h2>
+    <span class="count" id="waterCount">0</span>
+  </div>
+  <div class="card-grid" id="waterGrid"></div>
+
+  <!-- SEWER SECTION -->
+  <div class="section-header" id="sewerHeader">
+    <div class="section-dot sewer"></div>
+    <h2>Sewer Certificates</h2>
+    <span class="count" id="sewerCount">0</span>
+  </div>
+  <div class="card-grid" id="sewerGrid"></div>
+
+  <div class="empty-state" id="emptyState">
+    <svg width="40" height="40" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M9 12h6m-6 4h6M7 4H5a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2V6a2 2 0 00-2-2h-2M9 4a2 2 0 002 2h2a2 2 0 002-2M9 4a2 2 0 012-2h2a2 2 0 012 2"/></svg>
+    <p>No certificates match your search.</p>
+  </div>
+</main>
+
+<footer>
+  <strong>Greystar Massachusetts</strong> &nbsp;·&nbsp; Utility Certificate Library &nbsp;·&nbsp; For questions contact your property manager
+</footer>
+
+<!-- PDF Viewer Modal -->
+<div class="modal-overlay" id="modalOverlay">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-title" id="modalTitle">Certificate</div>
+      <button class="modal-close" id="modalClose" aria-label="Close">×</button>
+    </div>
+    <iframe id="modalFrame" title="PDF Viewer" src=""></iframe>
+  </div>
+</div>
+
+<script>
+  /* ============================================================
+     DOCUMENT LIBRARY — ADMIN EDIT THIS SECTION ONLY
+     ============================================================
+     To add a property:
+       1. Upload the PDF to the /docs/water/ or /docs/sewer/ folder in GitHub
+       2. Copy one of the entries below and update the fields
+       3. Commit the change — the site updates automatically
+
+     Fields:
+       name    — Property / building name (shows as card title)
+       address — Street address (optional, shows as subtitle)
+       file    — Path to the PDF file (relative to this page)
+       date    — Certificate date shown on the card (e.g. "June 2025")
+       type    — "water" or "sewer"
+  ============================================================ */
+  const documents = [
+
+    // ── WATER CERTIFICATES ─────────────────────────────────
+    {
+      name:    "Avalon at Prudential",
+      address: "101 Huntington Ave, Boston, MA",
+      file:    "docs/water/avalon-prudential-water.pdf",
+      date:    "June 2025",
+      type:    "water"
+    },
+    {
+      name:    "Greystar at Assembly Row",
+      address: "455 Grand Union Blvd, Somerville, MA",
+      file:    "docs/water/assembly-row-water.pdf",
+      date:    "June 2025",
+      type:    "water"
+    },
+    {
+      name:    "One Canal Apartments",
+      address: "1 Canal St, Boston, MA",
+      file:    "docs/water/one-canal-water.pdf",
+      date:    "June 2025",
+      type:    "water"
+    },
+
+    // ── SEWER CERTIFICATES ─────────────────────────────────
+    {
+      name:    "Avalon at Prudential",
+      address: "101 Huntington Ave, Boston, MA",
+      file:    "docs/sewer/avalon-prudential-sewer.pdf",
+      date:    "June 2025",
+      type:    "sewer"
+    },
+    {
+      name:    "Greystar at Assembly Row",
+      address: "455 Grand Union Blvd, Somerville, MA",
+      file:    "docs/sewer/assembly-row-sewer.pdf",
+      date:    "June 2025",
+      type:    "sewer"
+    },
+    {
+      name:    "One Canal Apartments",
+      address: "1 Canal St, Boston, MA",
+      file:    "docs/sewer/one-canal-sewer.pdf",
+      date:    "June 2025",
+      type:    "sewer"
+    },
+
+  ];
+  /* ============================================================
+     END ADMIN SECTION — do not edit below this line
+  ============================================================ */
+
+  const waterIcon = `<svg viewBox="0 0 24 24" fill="none" stroke="#185FA5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2C6 8.5 4 12.5 4 15a8 8 0 0016 0c0-2.5-2-6.5-8-13z"/></svg>`;
+  const sewerIcon = `<svg viewBox="0 0 24 24" fill="none" stroke="#3B6D11" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><path d="M8 12h8M12 8v8"/></svg>`;
+  const viewIcon  = `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>`;
+  const dlIcon    = `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>`;
+
+  function buildCard(doc) {
+    const card = document.createElement('div');
+    card.className = 'doc-card';
+    card.dataset.type = doc.type;
+    card.dataset.name = doc.name.toLowerCase();
+    card.innerHTML = `
+      <div class="card-top">
+        <div class="card-icon ${doc.type}">${doc.type === 'water' ? waterIcon : sewerIcon}</div>
+        <div class="card-info">
+          <h3>${doc.name}</h3>
+          ${doc.address ? `<div class="address">${doc.address}</div>` : ''}
+        </div>
+      </div>
+      <div class="card-meta">
+        <span class="type-badge ${doc.type}">${doc.type.charAt(0).toUpperCase() + doc.type.slice(1)} Certificate</span>
+        <span>${doc.date}</span>
+      </div>
+      <div class="card-actions">
+        <button class="btn btn-view" onclick="openPDF('${doc.file}', '${doc.name} — ${doc.type.charAt(0).toUpperCase() + doc.type.slice(1)} Certificate')">${viewIcon} View</button>
+        <a class="btn btn-download" href="${doc.file}" download target="_blank">${dlIcon} Download</a>
+      </div>
+    `;
+    return card;
+  }
+
+  function renderAll(filter = 'all', query = '') {
+    const waterGrid = document.getElementById('waterGrid');
+    const sewerGrid = document.getElementById('sewerGrid');
+    waterGrid.innerHTML = '';
+    sewerGrid.innerHTML = '';
+
+    let waterCount = 0, sewerCount = 0;
+
+    documents.forEach(doc => {
+      const matchesType = filter === 'all' || doc.type === filter;
+      const matchesQuery = query === '' || doc.name.toLowerCase().includes(query);
+      if (!matchesType || !matchesQuery) return;
+      const card = buildCard(doc);
+      if (doc.type === 'water') { waterGrid.appendChild(card); waterCount++; }
+      else { sewerGrid.appendChild(card); sewerCount++; }
+    });
+
+    document.getElementById('waterCount').textContent = waterCount;
+    document.getElementById('sewerCount').textContent = sewerCount;
+    document.getElementById('totalCount').textContent = waterCount + sewerCount;
+    document.getElementById('waterHeader').style.display = waterCount === 0 ? 'none' : 'flex';
+    document.getElementById('sewerHeader').style.display = sewerCount === 0 ? 'none' : 'flex';
+    document.getElementById('emptyState').style.display = (waterCount + sewerCount === 0) ? 'block' : 'none';
+  }
+
+  function openPDF(file, title) {
+    document.getElementById('modalTitle').textContent = title;
+    document.getElementById('modalFrame').src = file;
+    document.getElementById('modalOverlay').classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+
+  document.getElementById('modalClose').addEventListener('click', () => {
+    document.getElementById('modalOverlay').classList.remove('open');
+    document.getElementById('modalFrame').src = '';
+    document.body.style.overflow = '';
+  });
+
+  document.getElementById('modalOverlay').addEventListener('click', e => {
+    if (e.target === e.currentTarget) document.getElementById('modalClose').click();
+  });
+
+  document.getElementById('searchInput').addEventListener('input', e => {
+    renderAll(document.getElementById('typeFilter').value, e.target.value.toLowerCase());
+  });
+
+  document.getElementById('typeFilter').addEventListener('change', e => {
+    renderAll(e.target.value, document.getElementById('searchInput').value.toLowerCase());
+  });
+
+  const latestDate = documents.length ? documents[0].date : '—';
+  document.getElementById('lastUpdated').textContent = latestDate;
+
+  renderAll();
+</script>
+</body>
+</html>
