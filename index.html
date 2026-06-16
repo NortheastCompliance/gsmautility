@@ -6,451 +6,78 @@
   <title>GSM Utility — Massachusetts Water & Sewer Certificates</title>
   <style>
     :root {
-      --blue-dark:    #0C3B6E;
-      --blue-mid:     #185FA5;
-      --blue-light:   #E6F1FB;
-      --gray-dark:    #2C2C2A;
-      --gray-mid:     #5F5E5A;
-      --gray-light:   #F1EFE8;
-      --gray-border:  #D3D1C7;
-      --white:        #FFFFFF;
-      --water:        #185FA5;
-      --sewer:        #3B6D11;
+      --blue-dark:   #0C3B6E;
+      --blue-mid:    #185FA5;
+      --blue-light:  #E6F1FB;
+      --gray-dark:   #2C2C2A;
+      --gray-mid:    #5F5E5A;
+      --gray-light:  #F1EFE8;
+      --gray-border: #D3D1C7;
+      --white:       #FFFFFF;
     }
-
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; background: var(--gray-light); color: var(--gray-dark); min-height: 100vh; }
 
-    body {
-      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
-      background: var(--gray-light);
-      color: var(--gray-dark);
-      min-height: 100vh;
-    }
+    header { background: var(--blue-dark); color: var(--white); padding: 0 2rem; }
+    .header-inner { max-width: 1100px; margin: 0 auto; display: flex; align-items: center; height: 72px; }
+    .logo-img { height: 32px; width: auto; display: block; }
 
-    /* ── Header ── */
-    header {
-      background: var(--blue-dark);
-      color: var(--white);
-      padding: 0 2rem;
-    }
+    .hero { background: var(--blue-mid); color: var(--white); padding: 2.5rem 2rem 2rem; }
+    .hero-inner { max-width: 1100px; margin: 0 auto; }
+    .hero h1 { font-size: clamp(20px, 4vw, 30px); font-weight: 600; margin-bottom: 8px; letter-spacing: -0.3px; }
+    .hero p { font-size: 15px; opacity: .85; max-width: 580px; line-height: 1.6; margin-bottom: 1.5rem; }
 
-    .header-inner {
-      max-width: 1100px;
-      margin: 0 auto;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      height: 72px;
-      gap: 1rem;
-    }
+    .search-bar input { padding: 10px 16px; border: 1.5px solid rgba(255,255,255,.3); border-radius: 8px; background: rgba(255,255,255,.12); color: var(--white); font-size: 14px; outline: none; width: 320px; max-width: 100%; transition: border-color .15s; }
+    .search-bar input::placeholder { color: rgba(255,255,255,.55); }
+    .search-bar input:focus { border-color: rgba(255,255,255,.7); }
 
-    .logo-lockup {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-    }
+    main { max-width: 1100px; margin: 0 auto; padding: 2rem; }
 
-    .logo-mark {
-      width: 42px;
-      height: 42px;
-      border-radius: 8px;
-      background: var(--blue-mid);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 18px;
-      font-weight: 700;
-      letter-spacing: -0.5px;
-      color: var(--white);
-      flex-shrink: 0;
-    }
+    .section-header { display: flex; align-items: center; gap: 10px; margin-bottom: 1rem; }
+    .section-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--blue-mid); flex-shrink: 0; }
+    .section-header h2 { font-size: 16px; font-weight: 600; color: var(--gray-dark); }
+    .section-header .count { font-size: 12px; background: var(--gray-light); border: 1px solid var(--gray-border); border-radius: 12px; padding: 2px 10px; color: var(--gray-mid); margin-left: auto; }
 
-    .logo-text {
-      display: flex;
-      flex-direction: column;
-      line-height: 1.2;
-    }
+    .card-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 14px; margin-bottom: 2.5rem; }
 
-    .logo-text strong {
-      font-size: 15px;
-      font-weight: 600;
-      letter-spacing: 0.3px;
-    }
+    .doc-card { background: var(--white); border: 1px solid var(--gray-border); border-radius: 10px; padding: 1.1rem 1.25rem; display: flex; flex-direction: column; gap: 10px; transition: box-shadow .15s, border-color .15s; }
+    .doc-card:hover { border-color: var(--blue-mid); box-shadow: 0 2px 12px rgba(24,95,165,.12); }
 
-    .logo-text span {
-      font-size: 11px;
-      opacity: 0.7;
-      letter-spacing: 0.5px;
-      text-transform: uppercase;
-    }
-
-    .header-badge {
-      font-size: 11px;
-      background: rgba(255,255,255,0.12);
-      border: 1px solid rgba(255,255,255,0.2);
-      border-radius: 20px;
-      padding: 4px 12px;
-      letter-spacing: 0.4px;
-      white-space: nowrap;
-    }
-
-    /* ── Hero band ── */
-    .hero {
-      background: var(--blue-mid);
-      color: var(--white);
-      padding: 2.5rem 2rem 2rem;
-    }
-
-    .hero-inner {
-      max-width: 1100px;
-      margin: 0 auto;
-    }
-
-    .hero h1 {
-      font-size: clamp(22px, 4vw, 32px);
-      font-weight: 600;
-      margin-bottom: 6px;
-      letter-spacing: -0.3px;
-    }
-
-    .hero p {
-      font-size: 15px;
-      opacity: 0.82;
-      max-width: 560px;
-      line-height: 1.6;
-      margin-bottom: 1.5rem;
-    }
-
-    /* ── Search ── */
-    .search-bar {
-      display: flex;
-      gap: 10px;
-      max-width: 480px;
-    }
-
-    .search-bar input {
-      flex: 1;
-      padding: 10px 16px;
-      border: 1.5px solid rgba(255,255,255,0.3);
-      border-radius: 8px;
-      background: rgba(255,255,255,0.12);
-      color: var(--white);
-      font-size: 14px;
-      outline: none;
-      transition: border-color 0.15s;
-    }
-
-    .search-bar input::placeholder { color: rgba(255,255,255,0.55); }
-    .search-bar input:focus { border-color: rgba(255,255,255,0.7); }
-
-    .search-bar select {
-      padding: 10px 14px;
-      border: 1.5px solid rgba(255,255,255,0.3);
-      border-radius: 8px;
-      background: rgba(255,255,255,0.12);
-      color: var(--white);
-      font-size: 14px;
-      outline: none;
-      cursor: pointer;
-      appearance: none;
-      -webkit-appearance: none;
-      padding-right: 30px;
-      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
-      background-repeat: no-repeat;
-      background-position: right 10px center;
-    }
-
-    .search-bar select option { background: var(--blue-dark); color: var(--white); }
-
-    /* ── Main content ── */
-    main {
-      max-width: 1100px;
-      margin: 0 auto;
-      padding: 2rem;
-    }
-
-    .stats-row {
-      display: flex;
-      gap: 12px;
-      margin-bottom: 1.75rem;
-      flex-wrap: wrap;
-    }
-
-    .stat-pill {
-      background: var(--white);
-      border: 1px solid var(--gray-border);
-      border-radius: 20px;
-      padding: 5px 14px;
-      font-size: 13px;
-      color: var(--gray-mid);
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .stat-pill strong { color: var(--gray-dark); }
-
-    /* ── Section headers ── */
-    .section-header {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      margin-bottom: 1rem;
-    }
-
-    .section-dot {
-      width: 10px;
-      height: 10px;
-      border-radius: 50%;
-      flex-shrink: 0;
-    }
-
-    .section-dot.water { background: var(--water); }
-    .section-dot.sewer { background: var(--sewer); }
-
-    .section-header h2 {
-      font-size: 16px;
-      font-weight: 600;
-      color: var(--gray-dark);
-    }
-
-    .section-header .count {
-      font-size: 12px;
-      background: var(--gray-light);
-      border: 1px solid var(--gray-border);
-      border-radius: 12px;
-      padding: 2px 10px;
-      color: var(--gray-mid);
-      margin-left: auto;
-    }
-
-    /* ── Card grid ── */
-    .card-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-      gap: 14px;
-      margin-bottom: 2.5rem;
-    }
-
-    .doc-card {
-      background: var(--white);
-      border: 1px solid var(--gray-border);
-      border-radius: 10px;
-      padding: 1.1rem 1.25rem;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      transition: box-shadow 0.15s, border-color 0.15s;
-      position: relative;
-    }
-
-    .doc-card:hover {
-      border-color: var(--blue-mid);
-      box-shadow: 0 2px 12px rgba(24,95,165,0.12);
-    }
-
-    .card-top {
-      display: flex;
-      align-items: flex-start;
-      gap: 12px;
-    }
-
-    .card-icon {
-      width: 36px;
-      height: 36px;
-      border-radius: 7px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-    }
-
-    .card-icon.water { background: var(--blue-light); }
-    .card-icon.sewer { background: #EAF3DE; }
-
+    .card-top { display: flex; align-items: flex-start; gap: 12px; }
+    .card-icon { width: 36px; height: 36px; border-radius: 7px; background: var(--blue-light); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
     .card-icon svg { width: 18px; height: 18px; }
-
     .card-info { flex: 1; min-width: 0; }
+    .card-info h3 { font-size: 14px; font-weight: 600; color: var(--gray-dark); line-height: 1.35; }
+    .card-info .address { font-size: 12px; color: var(--gray-mid); margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
-    .card-info h3 {
-      font-size: 14px;
-      font-weight: 600;
-      color: var(--gray-dark);
-      line-height: 1.35;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
+    .type-badge { font-size: 11px; font-weight: 500; border-radius: 4px; padding: 2px 8px; background: var(--blue-light); color: var(--blue-dark); display: inline-block; }
 
-    .card-info .address {
-      font-size: 12px;
-      color: var(--gray-mid);
-      margin-top: 2px;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .card-meta {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      font-size: 12px;
-      color: var(--gray-mid);
-    }
-
-    .type-badge {
-      font-size: 11px;
-      font-weight: 500;
-      border-radius: 4px;
-      padding: 2px 8px;
-      letter-spacing: 0.3px;
-    }
-
-    .type-badge.water {
-      background: var(--blue-light);
-      color: var(--blue-dark);
-    }
-
-    .type-badge.sewer {
-      background: #EAF3DE;
-      color: #27500A;
-    }
-
-    .card-actions {
-      display: flex;
-      gap: 8px;
-      border-top: 1px solid var(--gray-border);
-      padding-top: 10px;
-    }
-
-    .btn {
-      flex: 1;
-      padding: 7px 10px;
-      border-radius: 7px;
-      font-size: 12px;
-      font-weight: 500;
-      cursor: pointer;
-      text-align: center;
-      text-decoration: none;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 5px;
-      transition: background 0.12s;
-      border: 1px solid;
-    }
-
-    .btn-view {
-      background: var(--blue-mid);
-      color: var(--white);
-      border-color: var(--blue-mid);
-    }
-
+    .card-actions { display: flex; gap: 8px; border-top: 1px solid var(--gray-border); padding-top: 10px; }
+    .btn { flex: 1; padding: 7px 10px; border-radius: 7px; font-size: 12px; font-weight: 500; cursor: pointer; text-align: center; text-decoration: none; display: inline-flex; align-items: center; justify-content: center; gap: 5px; transition: background .12s; border: 1px solid; }
+    .btn-view { background: var(--blue-mid); color: var(--white); border-color: var(--blue-mid); }
     .btn-view:hover { background: var(--blue-dark); border-color: var(--blue-dark); }
-
-    .btn-download {
-      background: var(--white);
-      color: var(--gray-dark);
-      border-color: var(--gray-border);
-    }
-
+    .btn-download { background: var(--white); color: var(--gray-dark); border-color: var(--gray-border); }
     .btn-download:hover { background: var(--gray-light); }
 
-    /* ── Empty / no results ── */
-    .empty-state {
-      text-align: center;
-      padding: 3rem 1rem;
-      color: var(--gray-mid);
-      display: none;
-    }
-
+    .empty-state { text-align: center; padding: 3rem 1rem; color: var(--gray-mid); display: none; }
     .empty-state p { font-size: 14px; margin-top: 8px; }
 
-    /* ── Footer ── */
-    footer {
-      background: var(--blue-dark);
-      color: rgba(255,255,255,0.6);
-      text-align: center;
-      padding: 1.25rem 2rem;
-      font-size: 12px;
-      margin-top: 2rem;
-    }
-
+    footer { background: var(--blue-dark); color: rgba(255,255,255,.6); text-align: center; padding: 1.25rem 2rem; font-size: 12px; margin-top: 2rem; }
     footer strong { color: var(--white); }
 
-    /* ── PDF Viewer Modal ── */
-    .modal-overlay {
-      display: none;
-      position: fixed;
-      inset: 0;
-      background: rgba(0,0,0,0.6);
-      z-index: 100;
-      align-items: center;
-      justify-content: center;
-      padding: 1rem;
-    }
-
+    .modal-overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,.6); z-index: 100; align-items: center; justify-content: center; padding: 1rem; }
     .modal-overlay.open { display: flex; }
-
-    .modal {
-      background: var(--white);
-      border-radius: 12px;
-      width: 100%;
-      max-width: 900px;
-      height: 90vh;
-      display: flex;
-      flex-direction: column;
-      overflow: hidden;
-    }
-
-    .modal-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 1rem 1.25rem;
-      border-bottom: 1px solid var(--gray-border);
-      gap: 1rem;
-    }
-
-    .modal-title {
-      font-size: 14px;
-      font-weight: 600;
-      color: var(--gray-dark);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .modal-close {
-      width: 32px;
-      height: 32px;
-      border-radius: 6px;
-      background: var(--gray-light);
-      border: 1px solid var(--gray-border);
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 18px;
-      color: var(--gray-mid);
-      flex-shrink: 0;
-    }
-
+    .modal { background: var(--white); border-radius: 12px; width: 100%; max-width: 900px; height: 90vh; display: flex; flex-direction: column; overflow: hidden; }
+    .modal-header { display: flex; align-items: center; justify-content: space-between; padding: 1rem 1.25rem; border-bottom: 1px solid var(--gray-border); gap: 1rem; }
+    .modal-title { font-size: 14px; font-weight: 600; color: var(--gray-dark); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .modal-close { width: 32px; height: 32px; border-radius: 6px; background: var(--gray-light); border: 1px solid var(--gray-border); cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 18px; color: var(--gray-mid); flex-shrink: 0; }
     .modal-close:hover { background: var(--gray-border); }
+    .modal iframe { flex: 1; border: none; width: 100%; }
 
-    .modal iframe {
-      flex: 1;
-      border: none;
-      width: 100%;
-    }
-
-    /* ── Responsive ── */
     @media (max-width: 600px) {
-      .header-badge { display: none; }
-      .search-bar { flex-direction: column; }
       main { padding: 1.25rem; }
       .card-grid { grid-template-columns: 1fr; }
+      .search-bar input { width: 100%; }
     }
   </style>
 </head>
@@ -458,55 +85,27 @@
 
 <header>
   <div class="header-inner">
-    <div class="logo-lockup">
-      <div class="logo-mark">GS</div>
-      <div class="logo-text">
-        <strong>Greystar Massachusetts</strong>
-        <span>Utility Certificate Library</span>
-      </div>
-    </div>
-    <div class="header-badge">Public Document Portal</div>
+    <img class="logo-img" src="data:image/jpeg;base64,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" alt="Greystar" />
   </div>
 </header>
 
 <div class="hero">
   <div class="hero-inner">
-    <h1>Water &amp; Sewer Certificates</h1>
-    <p>Official utility compliance certificates for Greystar Massachusetts properties. All documents are updated monthly and available for download.</p>
+    <h1>Water &amp; Sewer Certificate Reference</h1>
+    <p>A copy of the most recent water &amp; sewer certificate by property is available to view below.</p>
     <div class="search-bar">
       <input type="text" id="searchInput" placeholder="Search by property name…" autocomplete="off" />
-      <select id="typeFilter">
-        <option value="all">All types</option>
-        <option value="water">Water</option>
-        <option value="sewer">Sewer</option>
-      </select>
     </div>
   </div>
 </div>
 
 <main>
-  <div class="stats-row">
-    <div class="stat-pill"><strong id="totalCount">0</strong> certificates</div>
-    <div class="stat-pill">Updated <strong id="lastUpdated">—</strong></div>
-    <div class="stat-pill">Massachusetts Properties</div>
+  <div class="section-header">
+    <div class="section-dot"></div>
+    <h2>Water &amp; Sewer Certificates</h2>
+    <span class="count" id="propCount">0</span>
   </div>
-
-  <!-- WATER SECTION -->
-  <div class="section-header" id="waterHeader">
-    <div class="section-dot water"></div>
-    <h2>Water Certificates</h2>
-    <span class="count" id="waterCount">0</span>
-  </div>
-  <div class="card-grid" id="waterGrid"></div>
-
-  <!-- SEWER SECTION -->
-  <div class="section-header" id="sewerHeader">
-    <div class="section-dot sewer"></div>
-    <h2>Sewer Certificates</h2>
-    <span class="count" id="sewerCount">0</span>
-  </div>
-  <div class="card-grid" id="sewerGrid"></div>
-
+  <div class="card-grid" id="cardGrid"></div>
   <div class="empty-state" id="emptyState">
     <svg width="40" height="40" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M9 12h6m-6 4h6M7 4H5a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2V6a2 2 0 00-2-2h-2M9 4a2 2 0 002 2h2a2 2 0 002-2M9 4a2 2 0 012-2h2a2 2 0 012 2"/></svg>
     <p>No certificates match your search.</p>
@@ -514,10 +113,9 @@
 </main>
 
 <footer>
-  <strong>Greystar Massachusetts</strong> &nbsp;·&nbsp; Utility Certificate Library &nbsp;·&nbsp; For questions contact your property manager
+  <strong>Greystar Massachusetts</strong> &nbsp;·&nbsp; Utility Certificate Library
 </footer>
 
-<!-- PDF Viewer Modal -->
 <div class="modal-overlay" id="modalOverlay">
   <div class="modal">
     <div class="modal-header">
@@ -533,127 +131,156 @@
      DOCUMENT LIBRARY — ADMIN EDIT THIS SECTION ONLY
      ============================================================
      To add a property:
-       1. Upload the PDF to the /docs/water/ or /docs/sewer/ folder in GitHub
-       2. Copy one of the entries below and update the fields
-       3. Commit the change — the site updates automatically
+       1. Upload the PDF to /docs/ folder in GitHub
+       2. Copy an entry below and update name, address, and file
+       3. Commit — the site updates automatically
 
-     Fields:
-       name    — Property / building name (shows as card title)
-       address — Street address (optional, shows as subtitle)
-       file    — Path to the PDF file (relative to this page)
-       date    — Certificate date shown on the card (e.g. "June 2025")
-       type    — "water" or "sewer"
+     file naming convention: docs/property-name.pdf
+     (use lowercase, hyphens instead of spaces)
   ============================================================ */
   const documents = [
-
-    // ── WATER CERTIFICATES ─────────────────────────────────
-    {
-      name:    "Avalon at Prudential",
-      address: "101 Huntington Ave, Boston, MA",
-      file:    "docs/water/avalon-prudential-water.pdf",
-      date:    "June 2025",
-      type:    "water"
-    },
-    {
-      name:    "Greystar at Assembly Row",
-      address: "455 Grand Union Blvd, Somerville, MA",
-      file:    "docs/water/assembly-row-water.pdf",
-      date:    "June 2025",
-      type:    "water"
-    },
-    {
-      name:    "One Canal Apartments",
-      address: "1 Canal St, Boston, MA",
-      file:    "docs/water/one-canal-water.pdf",
-      date:    "June 2025",
-      type:    "water"
-    },
-
-    // ── SEWER CERTIFICATES ─────────────────────────────────
-    {
-      name:    "Avalon at Prudential",
-      address: "101 Huntington Ave, Boston, MA",
-      file:    "docs/sewer/avalon-prudential-sewer.pdf",
-      date:    "June 2025",
-      type:    "sewer"
-    },
-    {
-      name:    "Greystar at Assembly Row",
-      address: "455 Grand Union Blvd, Somerville, MA",
-      file:    "docs/sewer/assembly-row-sewer.pdf",
-      date:    "June 2025",
-      type:    "sewer"
-    },
-    {
-      name:    "One Canal Apartments",
-      address: "1 Canal St, Boston, MA",
-      file:    "docs/sewer/one-canal-sewer.pdf",
-      date:    "June 2025",
-      type:    "sewer"
-    },
-
+    { name: "1550 on the Charles",                      address: "1550 Soldiers Field Road, Boston, MA 02135",          file: "docs/1550-on-the-charles.pdf" },
+    { name: "212 Stuart",                               address: "212 Stuart Street, Boston, MA 02116",                 file: "docs/212-stuart.pdf" },
+    { name: "500 Ocean Ave",                            address: "500 Ocean Avenue, Revere, MA 02150",                  file: "docs/500-ocean-ave.pdf" },
+    { name: "Addison",                                  address: "144 Addison Street, Boston, MA 02128",                file: "docs/addison.pdf" },
+    { name: "Alta 412 at Abington Station",             address: "412 Summer Street, Abington, MA 02351",              file: "docs/alta-412-abington-station.pdf" },
+    { name: "Alta Clara at the Fells",                  address: "21 Executive Drive, Stoneham, MA 02180",             file: "docs/alta-clara-fells.pdf" },
+    { name: "Alta French Hill",                         address: "303 Lincoln Street, Marlborough, MA 01752",          file: "docs/alta-french-hill.pdf" },
+    { name: "Alta Nashoba Valley",                      address: "582 Main Street, Bolton, MA 01740",                  file: "docs/alta-nashoba-valley.pdf" },
+    { name: "Anthem Everett",                           address: "484 Second Street, Everett, MA 02149",               file: "docs/anthem-everett.pdf" },
+    { name: "Aria on the Row",                          address: "22 Mount Carmel Way, Worcester, MA 01605",           file: "docs/aria-on-the-row.pdf" },
+    { name: "Arlington 360",                            address: "4105 Symmes Circle, Arlington, MA 02474",            file: "docs/arlington-360.pdf" },
+    { name: "Arris",                                    address: "10 Inner Belt Road, Somerville, MA 02143",           file: "docs/arris.pdf" },
+    { name: "Atmark",                                   address: "80 Fawcett Street, Cambridge, MA 02138",             file: "docs/atmark.pdf" },
+    { name: "Avana Cliffside",                          address: "500 Broadway, Malden, MA 02148",                     file: "docs/avana-cliffside.pdf" },
+    { name: "Avana East Main",                          address: "274 E Main St, Norton, MA 02766",                    file: "docs/avana-east-main.pdf" },
+    { name: "Avana Marlborough",                        address: "20 Applebriar Lane, Marlborough, MA 01752",          file: "docs/avana-marlborough.pdf" },
+    { name: "Avana Weymouth Apartments",                address: "190 Mediterranean Drive, Weymouth, MA 02188",        file: "docs/avana-weymouth.pdf" },
+    { name: "Avenu at Natick",                          address: "3 Superior Drive, Natick, MA 01760",                 file: "docs/avenu-natick.pdf" },
+    { name: "Bancroft Lofts",                           address: "59 Fountain St, Framingham, MA 01702",               file: "docs/bancroft-lofts.pdf" },
+    { name: "Bancroft Lofts-Vista",                     address: "61 Fountain Street, Framingham, MA 01702",           file: "docs/bancroft-lofts-vista.pdf" },
+    { name: "Boston East",                              address: "126 Border Street, Boston, MA 02128",                file: "docs/boston-east.pdf" },
+    { name: "Bower",                                    address: "771-775 Beacon Street, Boston, MA 02215",            file: "docs/bower.pdf" },
+    { name: "Caldwell",                                 address: "34 Munroe Street, Lynn, MA 01901",                   file: "docs/caldwell.pdf" },
+    { name: "Canvas",                                   address: "199 Rantoul St., Beverly, MA 01915",                 file: "docs/canvas.pdf" },
+    { name: "Colton Apartments",                        address: "588 Main Street, Worcester, MA 01608",               file: "docs/colton-apartments.pdf" },
+    { name: "Deco",                                     address: "625 Thomas E. Burgin Parkway, Quincy, MA 02169",     file: "docs/deco.pdf" },
+    { name: "Elan Union Market Apartments",             address: "130 Arsenal Street, Watertown, MA 02472",            file: "docs/elan-union-market.pdf" },
+    { name: "Everleigh Cape Cod",                       address: "265 Communication Way, Hyannis, MA 02601",           file: "docs/everleigh-cape-cod.pdf" },
+    { name: "Everly Apartments",                        address: "14 Audubon Rd, Wakefield, MA 01880",                 file: "docs/everly-apartments.pdf" },
+    { name: "Fieldstone",                               address: "345 Lincoln Avenue, Amherst, MA 01003",              file: "docs/fieldstone.pdf" },
+    { name: "Fieldstone-Artisan",                       address: "345 Lincoln Ave, Amherst, MA 01003",                 file: "docs/fieldstone-artisan.pdf" },
+    { name: "Flats at 131",                             address: "131 Rantoul St., Beverly, MA 01915",                 file: "docs/flats-at-131.pdf" },
+    { name: "Flats on D",                               address: "411 D Street, Boston, MA 02210",                     file: "docs/flats-on-d.pdf" },
+    { name: "Gibson Point",                             address: "1 Gibson Way, Revere, MA 02151",                     file: "docs/gibson-point.pdf" },
+    { name: "Hew at 1515",                              address: "1525 Commonwealth Ave, Brighton, MA 02135",          file: "docs/hew-at-1515.pdf" },
+    { name: "Highlands at Hudson",                      address: "307 Central St., Hudson, MA 01749",                  file: "docs/highlands-hudson.pdf" },
+    { name: "Jade",                                     address: "202 Mill Road, Everett, MA 02149",                   file: "docs/jade.pdf" },
+    { name: "James and Harrison Court Apartments",      address: "761 Harrison Ave, Boston, MA 02118",                 file: "docs/james-harrison-court.pdf" },
+    { name: "Jefferson at Dedham Station Apartments",   address: "1000 President's Way, Dedham, MA 02026",             file: "docs/jefferson-dedham-station.pdf" },
+    { name: "Juniper",                                  address: "201 Mill Road, Everett, MA 02149",                   file: "docs/juniper.pdf" },
+    { name: "Lantera at Boston Landing",                address: "125 Guest Street, Boston, MA 02135",                 file: "docs/lantera-boston-landing.pdf" },
+    { name: "Link 480",                                 address: "480 Rantoul St., Beverly, MA 01915",                 file: "docs/link-480.pdf" },
+    { name: "Lore",                                     address: "266 Canal Street, Salem, MA 01970",                  file: "docs/lore.pdf" },
+    { name: "Luka",                                     address: "45 Stuart Street, Boston, MA 02116",                 file: "docs/luka.pdf" },
+    { name: "Lux at Stoughton",                         address: "3101 Stagecoach Road, Stoughton, MA 02072",          file: "docs/lux-stoughton.pdf" },
+    { name: "Maris Cape Cod",                           address: "99 Wilkens Lane, Hyannis, MA 02601",                 file: "docs/maris-cape-cod.pdf" },
+    { name: "Marq at the Pinehills Apartments",         address: "40 Pinehills Drive, Plymouth, MA 02360",             file: "docs/marq-pinehills.pdf" },
+    { name: "Marquee at Andover",                       address: "460 River Road, Andover, MA 01810",                  file: "docs/marquee-andover.pdf" },
+    { name: "Mason",                                    address: "101 Mill Rd., Everett, MA 02149",                    file: "docs/mason.pdf" },
+    { name: "Matrix Hudson",                            address: "1000 Matrix Hudson Way, Hudson, MA 01749",           file: "docs/matrix-hudson.pdf" },
+    { name: "Maxwell",                                  address: "102 Mill Road, Everett, MA 02150",                   file: "docs/maxwell.pdf" },
+    { name: "Merrimack College",                        address: "315 Turnpike Street, North Andover, MA 01845",       file: "docs/merrimack-college.pdf" },
+    { name: "Miscela",                                  address: "485 Foley Street, Somerville, MA 02145",             file: "docs/miscela.pdf" },
+    { name: "Montaje Apartments",                       address: "449 Canal Street, Somerville, MA 02145",             file: "docs/montaje-apartments.pdf" },
+    { name: "Ocean 650 Apartments",                     address: "650 Ocean Avenue, Revere, MA 02151",                 file: "docs/ocean-650.pdf" },
+    { name: "One Beachmont",                            address: "205 Revere Beach Parkway, Revere, MA 02151",         file: "docs/one-beachmont.pdf" },
+    { name: "One North of Boston",                      address: "100 Heard Street, Chelsea, MA 02150",               file: "docs/one-north-boston.pdf" },
+    { name: "Parc Westborough",                         address: "346 Turnpike Rd, Westborough, MA 01581",             file: "docs/parc-westborough.pdf" },
+    { name: "Pembroke Woods Apartments",                address: "1100 Pembroke Woods Dr, Pembroke, MA 02359",         file: "docs/pembroke-woods.pdf" },
+    { name: "Radian",                                   address: "120 Kingston Street, Boston, MA 02111",              file: "docs/radian.pdf" },
+    { name: "Re150",                                    address: "150 Rivers Edge Dr, Medford, MA 02155",              file: "docs/re150.pdf" },
+    { name: "Sagewell Hanover",                         address: "80 Mill Street, Hanover, MA 02339",                  file: "docs/sagewell-hanover.pdf" },
+    { name: "Serenity Apartments",                      address: "101 S Huntington Ave, Boston, MA 02130",             file: "docs/serenity-apartments.pdf" },
+    { name: "Stone Gate Apartments",                    address: "65 Silver Leaf Way, Marlborough, MA 01752",          file: "docs/stone-gate-apartments.pdf" },
+    { name: "The 266 Framingham",                       address: "266 Waverly Street, Framingham, MA 01702",           file: "docs/the-266-framingham.pdf" },
+    { name: "The 305, A Broadstone Community",          address: "305 Winter Street, Waltham, MA 02451",               file: "docs/the-305-broadstone.pdf" },
+    { name: "The 6Hundred",                             address: "600 Main Street, Worcester, MA 01608",               file: "docs/the-6hundred.pdf" },
+    { name: "The Alyx",                                 address: "131 Seaport Blvd, Boston, MA 02210",                 file: "docs/the-alyx.pdf" },
+    { name: "The Avens at Dedham Station",              address: "250 Station Circle, Dedham, MA 02026",               file: "docs/the-avens-dedham.pdf" },
+    { name: "The Belstead",                             address: "45 George Leven, North Attleborough, MA 02760",      file: "docs/the-belstead.pdf" },
+    { name: "The Block at Odell",                       address: "140 Rantoul St., Beverly, MA 01915",                 file: "docs/the-block-odell.pdf" },
+    { name: "The Cove",                                 address: "350 Beal Street, Hingham, MA 02043",                 file: "docs/the-cove.pdf" },
+    { name: "The Eddy Apartments",                      address: "10 New Street, Boston, MA 02128",                    file: "docs/the-eddy-apartments.pdf" },
+    { name: "The Eliot on Ocean",                       address: "660 Ocean Avenue, Revere, MA 02151",                 file: "docs/the-eliot-on-ocean.pdf" },
+    { name: "The Landing at Vinnin Square",             address: "330 Paradise Road, Swampscott, MA 01907",            file: "docs/the-landing-vinnin-square.pdf" },
+    { name: "The Lodge",                                address: "3000 Green District Blvd, Marlborough, MA 01752",    file: "docs/the-lodge.pdf" },
+    { name: "The Madison at Marshfield",                address: "1 Chestnut St, Marshfield, MA 02050",                file: "docs/the-madison-marshfield.pdf" },
+    { name: "The Metlo",                                address: "399 Congress Street, Boston, MA 02210",              file: "docs/the-metlo.pdf" },
+    { name: "The Prescott at Concord",                  address: "1 Nathan Pratt Drive, Concord, MA 01742",            file: "docs/the-prescott-concord.pdf" },
+    { name: "The Preserve at Cohasset",                 address: "155 King St, Cohasset, MA 02025",                    file: "docs/the-preserve-cohasset.pdf" },
+    { name: "The Retreat at Marlborough",               address: "21 Austen Way, Marlborough, MA 01752",               file: "docs/the-retreat-marlborough.pdf" },
+    { name: "The Robinson",                             address: "656 Ocean Ave, Revere, MA 02151",                    file: "docs/the-robinson.pdf" },
+    { name: "The Shipwright",                           address: "1 Hanson St, Lynn, MA 01905",                        file: "docs/the-shipwright.pdf" },
+    { name: "The Smith",                                address: "89 East Dedham Street, Boston, MA 02118",            file: "docs/the-smith.pdf" },
+    { name: "The Sto",                                  address: "1779 Central Street, Stoughton, MA 02072",           file: "docs/the-sto.pdf" },
+    { name: "The Sudbury",                              address: "100 Sudbury St, Boston, MA 02114",                   file: "docs/the-sudbury.pdf" },
+    { name: "The Washingtons Apartments",               address: "2 Washington St, Melrose, MA 02176",                 file: "docs/the-washingtons.pdf" },
+    { name: "UMass Dartmouth",                          address: "285 Old Westport Road, Dartmouth, MA 02747",         file: "docs/umass-dartmouth.pdf" },
+    { name: "Union House",                              address: "47 Bishop Allen Drive, Cambridge, MA 02139",         file: "docs/union-house.pdf" },
+    { name: "Urbane at Alewife",                        address: "50 Cambridgepark Dr, Cambridge, MA 02140",           file: "docs/urbane-alewife.pdf" },
+    { name: "Verra",                                    address: "50 Western Ave, Boston, MA 02134",                   file: "docs/verra.pdf" },
+    { name: "Villas at Old Concord",                    address: "4 Riverhurst Road, Billerica, MA 01821",             file: "docs/villas-old-concord.pdf" },
+    { name: "Watermark Central",                        address: "425 Massachusetts Avenue, Cambridge, MA 02139",      file: "docs/watermark-central.pdf" },
+    { name: "Watermark Seaport Apartments",             address: "85 Seaport Blvd, Boston, MA 02210",                  file: "docs/watermark-seaport.pdf" },
+    { name: "West of Chestnut",                         address: "21 Chestnut St, Quincy, MA 02169",                   file: "docs/west-of-chestnut.pdf" },
+    { name: "West Village Apartments",                  address: "792 West St, Mansfield, MA 02048",                   file: "docs/west-village-apartments.pdf" },
+    { name: "Whittenton Mills",                         address: "Taunton, MA 02780",                                  file: "docs/whittenton-mills.pdf" },
   ];
   /* ============================================================
-     END ADMIN SECTION — do not edit below this line
+     END ADMIN SECTION
   ============================================================ */
 
-  const waterIcon = `<svg viewBox="0 0 24 24" fill="none" stroke="#185FA5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2C6 8.5 4 12.5 4 15a8 8 0 0016 0c0-2.5-2-6.5-8-13z"/></svg>`;
-  const sewerIcon = `<svg viewBox="0 0 24 24" fill="none" stroke="#3B6D11" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><path d="M8 12h8M12 8v8"/></svg>`;
-  const viewIcon  = `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>`;
-  const dlIcon    = `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>`;
+  const docIcon = `<svg viewBox="0 0 24 24" fill="none" stroke="#185FA5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>`;
+  const viewIcon = `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>`;
+  const dlIcon   = `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>`;
 
   function buildCard(doc) {
     const card = document.createElement('div');
     card.className = 'doc-card';
-    card.dataset.type = doc.type;
     card.dataset.name = doc.name.toLowerCase();
     card.innerHTML = `
       <div class="card-top">
-        <div class="card-icon ${doc.type}">${doc.type === 'water' ? waterIcon : sewerIcon}</div>
+        <div class="card-icon">${docIcon}</div>
         <div class="card-info">
           <h3>${doc.name}</h3>
           ${doc.address ? `<div class="address">${doc.address}</div>` : ''}
         </div>
       </div>
-      <div class="card-meta">
-        <span class="type-badge ${doc.type}">${doc.type.charAt(0).toUpperCase() + doc.type.slice(1)} Certificate</span>
-        <span>${doc.date}</span>
-      </div>
+      <div><span class="type-badge">Water &amp; Sewer Certificate</span></div>
       <div class="card-actions">
-        <button class="btn btn-view" onclick="openPDF('${doc.file}', '${doc.name} — ${doc.type.charAt(0).toUpperCase() + doc.type.slice(1)} Certificate')">${viewIcon} View</button>
+        <button class="btn btn-view" onclick="openPDF('${doc.file}', '${doc.name}')">${viewIcon} View</button>
         <a class="btn btn-download" href="${doc.file}" download target="_blank">${dlIcon} Download</a>
       </div>
     `;
     return card;
   }
 
-  function renderAll(filter = 'all', query = '') {
-    const waterGrid = document.getElementById('waterGrid');
-    const sewerGrid = document.getElementById('sewerGrid');
-    waterGrid.innerHTML = '';
-    sewerGrid.innerHTML = '';
-
-    let waterCount = 0, sewerCount = 0;
-
+  function renderAll(query = '') {
+    const grid = document.getElementById('cardGrid');
+    grid.innerHTML = '';
+    let count = 0;
     documents.forEach(doc => {
-      const matchesType = filter === 'all' || doc.type === filter;
-      const matchesQuery = query === '' || doc.name.toLowerCase().includes(query);
-      if (!matchesType || !matchesQuery) return;
-      const card = buildCard(doc);
-      if (doc.type === 'water') { waterGrid.appendChild(card); waterCount++; }
-      else { sewerGrid.appendChild(card); sewerCount++; }
+      if (query && !doc.name.toLowerCase().includes(query)) return;
+      grid.appendChild(buildCard(doc));
+      count++;
     });
-
-    document.getElementById('waterCount').textContent = waterCount;
-    document.getElementById('sewerCount').textContent = sewerCount;
-    document.getElementById('totalCount').textContent = waterCount + sewerCount;
-    document.getElementById('waterHeader').style.display = waterCount === 0 ? 'none' : 'flex';
-    document.getElementById('sewerHeader').style.display = sewerCount === 0 ? 'none' : 'flex';
-    document.getElementById('emptyState').style.display = (waterCount + sewerCount === 0) ? 'block' : 'none';
+    document.getElementById('propCount').textContent = count;
+    document.getElementById('emptyState').style.display = count === 0 ? 'block' : 'none';
   }
 
   function openPDF(file, title) {
-    document.getElementById('modalTitle').textContent = title;
+    document.getElementById('modalTitle').textContent = title + ' — Water & Sewer Certificate';
     document.getElementById('modalFrame').src = file;
     document.getElementById('modalOverlay').classList.add('open');
     document.body.style.overflow = 'hidden';
@@ -670,15 +297,8 @@
   });
 
   document.getElementById('searchInput').addEventListener('input', e => {
-    renderAll(document.getElementById('typeFilter').value, e.target.value.toLowerCase());
+    renderAll(e.target.value.toLowerCase());
   });
-
-  document.getElementById('typeFilter').addEventListener('change', e => {
-    renderAll(e.target.value, document.getElementById('searchInput').value.toLowerCase());
-  });
-
-  const latestDate = documents.length ? documents[0].date : '—';
-  document.getElementById('lastUpdated').textContent = latestDate;
 
   renderAll();
 </script>
